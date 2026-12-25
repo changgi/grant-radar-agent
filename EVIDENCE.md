@@ -58,11 +58,12 @@
 
 ## 5. 배포 (CI · Pages · 라이브)
 
-- **CI**: `.github/workflows/ci.yml` — run `RUN_ID` (`COMMIT`) **success** · 잡 `DURATION`초 · Pages build `PAGES_RUN`
-- **Pages**: `main` / `docs` — https://changgi.github.io/grant-radar-agent/ **HTTP 200** (`SIZE` B)
-- **라이브 E2E**: `docs/screenshots/e2e-results-live.json` — `E2E_LIVE`
-- **라이브 ui-craft**: `docs/ui-craft-live.json` — `UICRAFT_LIVE`
-- **백업**: Google Drive `peacle` → `2026_타산지석7호_grant-radar-agent_20261225` (소스 zip · 보고서 · 스크린샷 12파일) · `deliverables/hackathon-10-projects-20261225/grant-radar-agent_20261225.zip`
+- **CI**: `.github/workflows/ci.yml` — run [`51788554371`](https://github.com/changgi/grant-radar-agent/actions/runs/51788554371) (커밋 `ee5017d` `Add CI workflow`) **success** · 잡 `6초`(12:57:13→12:57:19 UTC) · 구문 검사 → `npm test`(82) → 벤치마크 게이트 → 문서 수치 대조 → 서버 health·화면 200 확인 모두 success. 워크플로 커밋은 GitHub App 권한으로 push 할 수 없어 웹 편집기로 `main` 에 커밋했고, 로컬 사본은 `ci/github-workflows/ci.yml` 과 글자까지 같다.
+- **Pages**: `main` / `docs` (Deploy from a branch) — Pages build `51788429180` (`584acb6`) · `51788551808` (`ee5017d`) **success** → https://changgi.github.io/grant-radar-agent/ **HTTP 200** (15,969 B) · `/app/app.js` 200.
+- **라이브 E2E**: `docs/screenshots/e2e-results-live.json` — **47 / 47** (같은 Chromium, GitHub Pages 대상: 승인·거절 활성/차단·재생·테마 전환·영어 전환·375px·390px).
+- **라이브 ui-craft**: `docs/ui-craft-live.json` — **100.0 A+** · strict pass · release gate 5/5 pass (failed 0 · warned 0) — `mob_390_live` 390px 넘침 0px · `en_switch_live` ko=0.881 → en=0.001.
+- **커밋 이력**: `584acb6` v1.0.0(53파일, 워크플로 제외) → `ee5017d` Add CI workflow(웹 편집기, 63줄) → 증빙 통합 커밋(이 문서·라이브 결과)
+- **백업**: Google Drive `peacle` → [`2026_타산지석7호_grant-radar-agent_20261225`](https://drive.google.com/drive/folders/1i7Wa93D0thT5hp5YDeQRu5Kp3M9uLXmQ) (폴더 `1i7Wa93D0thT5hp5YDeQRu5Kp3M9uLXmQ`, 12파일 — 소스 zip · BENCHMARK_REPORT.md · EVIDENCE.md · README.md · benchmark.json · 스크린샷 7장) · `deliverables/hackathon-10-projects-20261225/grant-radar-agent_20261225.zip`
 
 ## 6. 재현 명령
 
