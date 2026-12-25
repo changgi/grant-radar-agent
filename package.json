@@ -1,0 +1,17 @@
+{
+  "name": "grant-radar-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "1인 기업·창작자 프로필과 지원사업·공모전 공고를 대조해 지금 움직여야 하는 공고만 근거와 신청 준비 카드로 알리고, 부적격·중복·마감은 조용히 통과시키며, 거절은 규칙이 되어 과거 32개 시나리오 회귀시험을 통과해야만 살아남는 지원사업 자격 대조 에이전트",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "bench:gate": "node scripts/benchmark.mjs --gate",
+    "corpus": "node scripts/build_corpus.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

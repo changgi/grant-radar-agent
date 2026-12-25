@@ -1,0 +1,116 @@
+{
+  "schema": "verify-report.v1",
+  "project": "/workspace/repos/grant-radar-agent",
+  "name": "grant-radar-agent",
+  "stack": "other",
+  "started_at": "2026-12-25T21:51:11",
+  "build": [
+    {
+      "command": "node --check docs/engine/triage.js && node --check docs/engine/policy.js && node --check docs/engine/baseline.js && node --check docs/app/app.js && node --check server/server.mjs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.504,
+      "timed_out": false,
+      "ok": true
+    }
+  ],
+  "launch": {
+    "command": "HOST=127.0.0.1 PORT=8787 node server/server.mjs",
+    "health_url": "http://127.0.0.1:8787/api/health",
+    "ready": true,
+    "ready_ms": 224,
+    "last_error": null
+  },
+  "checks": [
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/health",
+      "exit_code": 0,
+      "stdout": "{\"ok\":true,\"service\":\"grant-radar-agent\",\"version\":\"1.0.0\",\"scenarios\":32,\"activeRules\":2}",
+      "stderr": "",
+      "seconds": 0.029,
+      "timed_out": false,
+      "name": "health-ok",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.012,
+      "timed_out": false,
+      "name": "index-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/app/app.js",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.01,
+      "timed_out": false,
+      "name": "app-js-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/scenarios | head -c 40",
+      "exit_code": 0,
+      "stdout": "{\"count\":32,\"scenarios\":[{\"id\":\"G01\",\"ti",
+      "stderr": "",
+      "seconds": 0.011,
+      "timed_out": false,
+      "name": "scenarios-api",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "stdout": "8766ms)\n✔ buildRuleCandidate — this_only 는 그 시나리오·그 공고 한 건에만 (quoteSq 포함) (0.855951ms)\n✔ validateCandidate — region_priority_ok: 오탐 2건 감소(G29·G30), 미탐 0건 → 통과 (20.100295ms)\n✔ validateCandidate — duplicate_check_ok 는 오탐을 3→1 로 더 줄인다 (G31·G32) (14.58462ms)\n✔ validateCandidate — 진짜 적격 알림을 이 한 건만 넘기려는 거절은 미탐 1건으로 차단 (3.702173ms)\n✔ validateCandidate — 고른 알림이 이미 다른 규칙에 덮여 조용해졌으면 통과 판정이 아니다 (4.205003ms)\n✔ learnFromEpisodes — 스크립트 에피소드 3건: 2건 활성(R-1·R-2), 1건 차단(R-3) (14.67971ms)\n✔ 학습 후 — 오탐 5→1, 미탐 0 유지 (FP 1, FN 0) (11.298169ms)\n✔ 학습 후 남은 오탐 1건은 G21 의 AI 비중 경계 — 다른 판단 갈림은 규칙이 닿지 않는다 (10.136417ms)\n✔ 화면 흐름 — G21 A3 를 ai_check_ok 로 거절하면 R-4 활성(오탐 1→0), G13 A1 거절은 R-5 차단 (16.274051ms)\n✔ GET /api/health — ok·버전·시나리오 32·활성 규칙 2 (179.504999ms)\n✔ 정적 파일 — / · /app/app.js · /app/styles.css · /reports/benchmark.js · /data/scenarios.js 200 (9.144357ms)\n✔ GET /api/scenarios — 32개 시나리오·공고·정답 (6.558914ms)\n✔ POST /api/analyze — 시나리오와 ad hoc(프로필+공고) 모두 (6.786665ms)\n✔ POST /api/analyze?lang=en — 영어 제목·설명 (2.672052ms)\n✔ POST /api/compare — 에이전트 vs Baseline 채점을 함께 돌려준다 (2.147842ms)\n✔ POST /api/decide — 승인은 신청 검토 목록에 담기만 하고(자동 신청 없음) 결정 기록을 남긴다 (2.856372ms)\n✔ POST /api/decide — 거절(ai_check_ok)은 회귀시험을 통과해 새 규칙을 활성화한다 (7.177535ms)\n✔ POST /api/decide — 진짜 적격 알림 거절은 미탐으로 차단된다 (G13) (6.993825ms)\n✔ POST /api/decide — 없는 findingId 는 404 (2.155452ms)\n✔ POST /api/reset — 학습 초기 상태(활성 2 · 차단 1 · 결정 0)로 되돌린다 (14.31613ms)\n✔ 알 수 없는 API 는 404 (0.64963ms)\n✔ VERSION 은 1.0.0 (2.457162ms)\n✔ 상태 머신 — 9단계 파이프라인 + 승인/거절 종료 상태 (0.602311ms)\n✔ 런북 — 조용히 통과 Q1–Q8 · 알림 W1–W4 · 판단 갈림 G1 (0.1421ms)\n✔ 정규화 — 신청자 기본값 · 공고 criteria 숫자 변환 (0.41528ms)\n✔ describeRequirements — 소재지·업력·매출·AI·참가비·기수혜를 문장으로 (한국어/영어) (12.485819ms)\n✔ G01 — 세종 소재만 적격, 타 지역 3건은 소재지 제한으로 조용히 (2.857702ms)\n✔ G02 — 전국 공모 적격 · 대구·광주는 지역, 서울 어워드는 마감 (0.523341ms)\n✔ G03 — 세종·충남 아이디어 공모는 마감 임박(D-2) → W2 (0.57129ms)\n✔ G04 — 업력 5년: 3년 이하 공고는 career, 중장년 지원은 적격 (3.652713ms)\n✔ G05 — 예비창업자(업력 0): 예창패 마감 임박 적격, 업력 조건 3건 career (0.39538ms)\n✔ G06 — 법인 업력 2년: R&D 적격, 업력 3년 이상 2건 career, 마감 1건 (0.32676ms)\n✔ G07 — 매출 4,800만: 상한 3,000만·2,000만 3건 scale, 1억 바우처 적격 (0.346321ms)\n✔ G08 — 직원 12명·매출 2.1억: 직원 5·1명 상한과 매출 1억 상한이 scale (0.42053ms)\n✔ G09 — 매출 1.5억 상한 적격 · 마감 D-3 → deadline (0.3723ms)\n✔ G10 — 예창패 수혜자: 같은 사업 3건 prior, 다른 사업 추가 선발은 extended (0.39902ms)\n✔ G11 — 이미 신청한 공고와 기수혜는 prior, 서울 공고는 region, 패키지는 적격 (0.323131ms)\n✔ G12 — 2024년 수혜·제한 1년 경과 → reapply(W3), 제한 3·5년 공고는 prior (0.33793ms)\n✔ G13 — 웹툰 창작 지원 적격 1건, 같은 사업 prior 2건, 마감 1건 (0.31596ms)\n✔ G14 — 52세: 중장년 적격, 청년(39·34세 이하) 3건 audience (0.631421ms)\n✔ G15 — 법인: 법인 대상 적격, 개인·예비 대상 3건 audience (0.32547ms)\n✔ G16 — 공예·굿즈 분야: 분야 일치 공고 deadline, 타 분야 3건 audience (0.35172ms)\n✔ G17 — AI 70%: AI 상한 30·50·20% 공고 3건 ai_rule, 규정 없는 선발 적격 (0.383811ms)\n✔ G18 — AI 0%: AI 비중 하한 50·40·30% 3건 ai_rule, 상한 95% 다큐 적격 (0.29735ms)\n✔ G19 — AI 60%: 상한 50·40·30% 3건 ai_rule, 규정 없는 숏폼 지원 적격 (0.51446ms)\n✔ G20 — AI 25%: 상한 50% 공모 적격, 상한 0·10·0% 3건 ai_rule (0.30713ms)\n✔ G21 복합 — 적격 1 + 마감 임박 1 + AI 비중 경계(판단 갈림) 1 + AI 규정 초과 1 (0.719711ms)\n✔ G22 복합 — 예창패 적격 + 청년 창업 reapply + 업력·법인 조건 (0.36815ms)\n✔ G23 복합 — 마감 연장 공모 extended + 저작권 지원 eligible + 업력·마감 (0.26644ms)\n✔ G24–G25 조용한 시나리오 — 마감 4건 / 타 지역 4건 (0.29919ms)\n✔ G26–G28 조용한 시나리오 — 업력·규모 / 기수혜·지역 / 대상·유료 참가비 (0.616871ms)\n✔ G29–G32 판단 갈림 — 지역 우선 2건 · 중복 확인 2건, 나머지는 조용히 (1.04946ms)\n✔ 알림마다 신청 준비 카드 — 체크리스트·마감·접수처·제출 전 확인이 붙는다 (0.390481ms)\n✔ 판단 갈림 카드의 준비 카드는 제안(tentative) 표시를 단다 (0.24225ms)\n✔ trace — 9단계 도구 호출과 상태 전이 경로가 남는다 (0.26281ms)\n✔ priority — 마감 임박·연장·재신청은 high, 일반 적격은 medium, 조용히 통과는 low (0.46025ms)\n✔ deriveSignals — 지역 우선·AI 경계·참가비·업력 조건을 구조로 가른다 (0.538151ms)\n✔ classifyAnnouncement — 같은 공고도 규칙 목록(disposition)과 언어에 따라 문장이 바뀐다 (0.17129ms)\n✔ 영어 분석 — lang:\"en\" 이면 제목·설명·준비 카드가 영어로 나온다 (0.49192ms)\n✔ 학습 규칙 — grayClass 범위 규칙이 해당 판단 갈림만 조용히 내린다 (1.130041ms)\n✔ 코퍼스 32개 시나리오 · 공고 128건 · 정답 적격 알림 26건 (0.14284ms)\n✔ 기본 규칙 — 정답 적격 26건을 모두 잡고(미탐 0) 오탐은 5건(판단 갈림) (4.104233ms)\nℹ tests 82\nℹ suites 0\nℹ pass 82\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 355.133394\n",
+      "stderr": "",
+      "seconds": 1.359,
+      "timed_out": false,
+      "name": "unit-tests",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "node scripts/benchmark.mjs --gate --no-write",
+      "exit_code": 0,
+      "stdout": "\nbenchmark repeat 7 (--no-write: reports/ 그대로)\nPASS  agentLearned recall == 1\nPASS  agentLearned precision >= 0.95\nPASS  agentLearned F1 > baseline F1 + 0.25\nPASS  agentLearned F1 > agentBase F1 (학습 효과)\nPASS  baseline has misses (baseline < agent)\nPASS  learning: 2 accepted, 1 blocked\n",
+      "stderr": "",
+      "seconds": 0.101,
+      "timed_out": false,
+      "name": "benchmark-gate",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "exit_code": 0,
+      "stdout": "문서-수치 대조: 55/55 통과 · 어긋남 0\n",
+      "stderr": "",
+      "seconds": 0.036,
+      "timed_out": false,
+      "name": "doc-sync",
+      "ok": true,
+      "why": "ok"
+    }
+  ],
+  "budgets": {
+    "ready_ms": {
+      "limit": 1500,
+      "measured": 224,
+      "ok": true
+    }
+  },
+  "unmeasured_budgets": [
+    "ci_p90_minutes"
+  ],
+  "verdict": "PASS",
+  "seconds": 2.29
+}
