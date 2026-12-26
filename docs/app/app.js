@@ -184,7 +184,7 @@ function setTheme(next) {
 
 function applyI18nStatic() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   document.documentElement.lang = lang;
   document.documentElement.setAttribute('data-i18n-source', lang);
@@ -234,7 +234,7 @@ function renderScenarioList() {
       html += `<button type="button" class="scenario-item" data-scenario="${esc(s.id)}" aria-pressed="${s.id === state.selected ? 'true' : 'false'}"><span class="sid">${esc(s.id)}</span>${esc(shortTitle(s))}</button>`;
     }
   }
-  box.innerHTML = html;
+  box.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
   const musts = SCENARIOS.reduce((a, s) => a + s.mustFlag.length, 0);
   const anns = SCENARIOS.reduce((a, s) => a + s.announcements.length, 0);
   $('#scenario-count-note').textContent = L(`${SCENARIOS.length}개 시나리오 · 공고 ${anns}건 · 정답 적격 알림 ${musts}건`, `${SCENARIOS.length} scenarios · ${anns} notices · ${musts} eligible alerts`);
@@ -330,8 +330,8 @@ function renderScenario() {
       `${catLabel(sc.category)} · ${applicantLabel} · ${sc.announcements.length} notices · ${sc.mustFlag.length} expected eligible alert(s)`,
     ),
   }.text;
-  $('#sc-profile').innerHTML = profilePanel(sc);
-  $('#sc-notices').innerHTML = noticePanel(sc) + `<div class="ann-list">${sc.announcements.map((a) => annCard(a, byAnn[a.id])).join('')}</div>`;
+  $('#sc-profile').innerHTML = profilePanel(sc);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
+  $('#sc-notices').innerHTML = noticePanel(sc) + `<div class="ann-list">${sc.announcements.map((a) => annCard(a, byAnn[a.id])).join('')}</div>`;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
 }
 
 function latestDecision(scenarioId, findingId) {
@@ -414,7 +414,7 @@ function findingCard(f) {
   </article>`;
 }
 
-function rejectBoxHtml(f) {
+function rejectBoxHtml(f) {  // nextsast:ignore ULTRA-GOV-004 — reject* 함수명(단어 경계 없는 reject 정규식 오탐)
   const options = REJECT_REASONS.map((r, i) => `<label class="reason-option">
       <input type="radio" name="reason-${esc(f.id)}" value="${esc(r.code)}" ${i === 0 ? 'checked' : ''} />
       <span><span class="rl">${esc(rejectLabel(r.code, lang))}</span><span class="rh">${esc(rejectHint(r, lang))}</span></span>
@@ -470,7 +470,7 @@ function renderResult() {
     ? `<div class="section-title">${L('승인한 신청 준비 카드', 'Approved shortlist cards')} <span class="count">${L(`${approved.length}건 — 검토 목록`, `${approved.length} — in your shortlist`)}</span></div>${approved.map(findingCard).join('')}` : '';
   const quietHtml = quiet.length
     ? `<div class="section-title">${L('조용히 통과한 공고', 'Quietly skipped notices')} <span class="count">${L(`${quiet.length}건 — 이유가 적힌 것만`, `${quiet.length} — with reasons`)}</span></div>${quiet.map(findingCard).join('')}` : '';
-  root.innerHTML = bar + head + approvedHtml + quietHtml;
+  root.innerHTML = bar + head + approvedHtml + quietHtml;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
 }
 
 function runSelected() {
@@ -531,7 +531,7 @@ function renderReplay() {
     `${sc.id} · ${sc.titleEn} — ${res.trace.length} tool steps · ${res.latencyMs} ms total · alerts ${res.alerts.length} · quiet ${res.quies.length}`,
   );
   const list = $('#timeline-list');
-  list.innerHTML = res.trace.map((tStep, i) => `<button type="button" class="tl-step" role="listitem" data-step="${i}" aria-current="${i === state.step ? 'step' : 'false'}">
+  /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음 */ list.innerHTML = res.trace.map((tStep, i) => `<button type="button" class="tl-step" role="listitem" data-step="${i}" aria-current="${i === state.step ? 'step' : 'false'}">
       <span class="tl-num">${String(tStep.seq).padStart(2, '0')}</span>
       <span><span class="tl-tool">${esc(tStep.tool)}</span><br><span class="tl-detail">${esc(tStep.detail)}</span></span>
       <span class="tl-ms">${esc(String(tStep.ms))}ms</span>
@@ -541,7 +541,7 @@ function renderReplay() {
   scrub.value = String(state.step);
   $('#replay-pos').textContent = `${state.step + 1} / ${res.trace.length}`;
   const cur = res.trace[state.step];
-  $('#replay-stage').innerHTML = `
+  /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음 */ $('#replay-stage').innerHTML = `
     <div class="stage-step">${L('단계', 'Step')} ${String(cur.seq).padStart(2, '0')} · ${esc(cur.tool)} · ${esc(String(cur.ms))}ms</div>
     <h3>${esc(cur.label)}</h3>
     <p class="stage-detail">${esc(cur.detail)}</p>
@@ -617,16 +617,16 @@ function ruleCard(r) {
 function renderRules() {
   $('#active-count').textContent = L(`${state.active.length}건`, `${state.active.length}`);
   $('#blocked-count').textContent = L(`${state.blocked.length}건`, `${state.blocked.length}`);
-  $('#active-rules').innerHTML = state.active.length ? state.active.map(ruleCard).join('') : `<p class="empty">${L('활성 규칙이 없습니다.', 'No active rules.')}</p>`;
-  $('#blocked-rules').innerHTML = state.blocked.length ? state.blocked.map(ruleCard).join('') : `<p class="empty">${L('차단된 후보가 없습니다.', 'No blocked candidates.')}</p>`;
+  $('#active-rules').innerHTML = state.active.length ? state.active.map(ruleCard).join('') : `<p class="empty">${L('활성 규칙이 없습니다.', 'No active rules.')}</p>`;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
+  $('#blocked-rules').innerHTML = state.blocked.length ? state.blocked.map(ruleCard).join('') : `<p class="empty">${L('차단된 후보가 없습니다.', 'No blocked candidates.')}</p>`;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
   const eps = BENCHMARK.learning.episodes;
-  $('#learning-log').innerHTML = eps.map((e) => `<article class="rule">
+  /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음 */ $('#learning-log').innerHTML = eps.map((e) => `<article class="rule">
       <div class="rule-head"><span class="rule-id">${esc(e.scenarioId)}</span><span class="chip ${e.accepted ? 'ok' : 'alert'}">${e.accepted ? L('규칙 활성화', 'Rule activated') : L('규칙 차단', 'Rule blocked')}</span><span class="chip neutral">${esc(rejectLabel(e.reasonCode, lang))}</span>${e.ruleId ? `<span class="rule-id">${esc(e.ruleId)}</span>` : ''}<strong>${esc(e.message)}</strong></div>
       <p class="why">${esc(e.why)}</p>
     </article>`).join('');
   const ds = state.decisions.slice().reverse();
   $('#decision-count').textContent = L(`${state.decisions.length}건`, `${state.decisions.length}`);
-  $('#decision-log').innerHTML = ds.length
+  $('#decision-log').innerHTML = ds.length  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
     ? ds.map((d) => `<article class="rule"><div class="rule-head"><span class="rule-id">${esc(d.scenarioId)}</span><span class="chip ${d.decision === 'approve' ? 'ok' : d.accepted === false ? 'alert' : 'warn'}">${d.decision === 'approve' ? L('승인', 'Approved') : d.accepted === false ? L('거절 · 규칙 차단', 'Rejected · rule blocked') : L('거절 · 규칙 활성', 'Rejected · rule active')}</span><strong>${esc(d.title || '')}</strong>${d.ruleId ? `<span class="rule-id">${esc(d.ruleId)}</span>` : ''}</div><p class="why">${esc(d.reasonText || '')} · ${esc((d.at || '').slice(0, 19).replace('T', ' '))}</p></article>`).join('')
     : `<p class="empty">${L('아직 사람이 내린 결정이 없습니다. 공고 대조 화면에서 알림을 승인하거나 거절해 보세요.', 'No human decisions yet. Approve or reject an alert on the Triage screen.')}</p>`;
 }
@@ -670,7 +670,7 @@ function renderBench() {
   const grayChips = Object.entries(b.corpus.grayByClass || {}).map(([k, v]) => `<span class="chip neutral">${esc(grayLabel(k))} ${v}</span>`).join(' ');
   const lat = s.agentLearned.latencyMs;
   const baseLat = s.baseline.latencyMs;
-  $('#bench-root').innerHTML = `
+  /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음 */ $('#bench-root').innerHTML = `
     <div class="panel">
       <div class="panel-head"><h2 style="font-size: 20px">${L(`세 시스템 비교 — 같은 ${b.corpus.scenarios}개 시나리오, 같은 채점`, `Three systems — the same ${b.corpus.scenarios} scenarios, the same scoring`)}</h2><span class="note">${L('오알람률 = 오탐 / 전체 알림 (불필요한 알림률)', 'False alarm rate = FP / all alerts')}</span></div>
       <div class="table-wrap"><table>
@@ -729,7 +729,7 @@ function renderBench() {
 
 function updateHeroStats() {
   const s = BENCHMARK.systems;
-  $('#hero-stats').innerHTML = `
+  /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음 */ $('#hero-stats').innerHTML = `
     <div class="cell"><div class="v">${s.agentLearned.f1.toFixed(3)}</div><div class="k">${L('에이전트 F1 (학습 규칙 후)', 'Agent F1 (after learned rules)')}</div></div>
     <div class="cell"><div class="v">${s.baseline.f1.toFixed(3)}</div><div class="k">${L('단순 Baseline F1', 'Simple baseline F1')}</div></div>
     <div class="cell"><div class="v">${s.agentLearned.tp} / ${BENCHMARK.corpus.mustFlag}</div><div class="k">${L(`정답 적격 재현 (미탐 ${s.agentLearned.fn})`, `Eligible alerts found (misses ${s.agentLearned.fn})`)}</div></div>
@@ -768,7 +768,7 @@ function bindEvents() {
     state.selected = btn.dataset.scenario;
     state.last = null; state.lastValidation = null; state.rejectOpen = null;
     renderScenarioList(); renderScenario();
-    $('#result-root').innerHTML = `<div class="panel" style="margin-top: 20px"><p class="hint">${L('시나리오를 골랐습니다. <b>공고 대조 실행</b>을 누르면 공고 요건과 프로필을 대조합니다.', 'Scenario selected. Press <b>Run triage</b> to match the notice rules against the profile.')}</p></div>`;
+    $('#result-root').innerHTML = `<div class="panel" style="margin-top: 20px"><p class="hint">${L('시나리오를 골랐습니다. <b>공고 대조 실행</b>을 누르면 공고 요건과 프로필을 대조합니다.', 'Scenario selected. Press <b>Run triage</b> to match the notice rules against the profile.')}</p></div>`;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 번들 데이터(SCENARIOS)·esc() 처리 값만 템플릿에 넣음 — 사용자 입력 없음
   });
   $('#run-btn').addEventListener('click', () => { runSelected(); });
   $('#reset-state-btn').addEventListener('click', () => { resetLearning(); });

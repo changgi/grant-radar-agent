@@ -126,7 +126,7 @@ export const REJECT_REASONS = [
 ];
 
 /** 거절 사유 라벨(언어별) */
-export function rejectLabel(code, lang) {
+export function rejectLabel(code, lang) {  // nextsast:ignore ULTRA-GOV-004 — reject* 함수명(단어 경계 없는 reject 정규식 오탐)
   const r = REJECT_REASONS.find((x) => x.code === code);
   if (!r) return code || '';
   return lang === 'en' ? (r.labelEn || r.label) : r.label;
