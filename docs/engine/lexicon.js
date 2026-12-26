@@ -132,7 +132,7 @@ export function rejectLabel(code, lang) {  // nextsast:ignore ULTRA-GOV-004 — 
   return lang === 'en' ? (r.labelEn || r.label) : r.label;
 }
 
-export function rejectHint(r, lang) {
+export function rejectHint(r, lang) {  // nextsast:ignore ULTRA-GOV-004 — approve/reject* 함수명 정의(단어 경계 없는 정규식 오탐)
   if (lang === 'en') return r.hintEn || r.hint;
   return r.hint;
 }
